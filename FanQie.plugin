@@ -1,0 +1,11 @@
+#!name=番茄小说去广告 · 基础版 0.1
+#!desc=面向番茄 7.4.7 与 Loon 3.5.4 (1028) 的测试版。拦截共享广告服务，包含激励广告，可能影响其他应用。无需证书。
+# 参考 https://github.com/taiji951906413/fanqie-loon
+# https://github.com/wxs0625/loon-plugins
+[Rule]
+# 穿山甲广告请求及素材
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+# 仅匹配指定广告主机
+DOMAIN,ads3-normal.zijieapi.com,REJECT
