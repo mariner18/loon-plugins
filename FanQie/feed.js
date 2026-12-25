@@ -1,4 +1,4 @@
-// FanQie 0.2. Only modify named lists. No network, storage or logging.
+// FanQie 0.3. Only modify named lists. No network, storage or logging.
 function clean(body, mode) {
   if (!body || body.length > 3000000 || !/^\s*[{[]/.test(body)) return body;
   // Preserve exact numeric tokens, including 64-bit book IDs.
@@ -24,12 +24,14 @@ function clean(body, mode) {
           const bottom = mode === "tabs" && nav && a.some(x => /^(书架|书城|首页|我的)$/.test(label(x)));
           const result = a.filter(x => {
             if (!x || typeof x !== "object") return true;
-            if (bottom) return !/^(短剧|看短剧|免费短剧|短剧剧场)$/.test(label(x));
+            if (bottom) return !/^(短剧|看短剧|免费短剧|短剧剧场|福利|赚钱)$/.test(label(x));
             if (mode !== "feed" || !feed) return true;
-            return !["is_ad","isAd","isAdvert","is_advert","is_advertisement","isAdvertisement"].some(f => yes(x[f])) &&
-              !/^(ad|advert|advertisement|native_ad)$/i.test(x.card_type || x.item_type || x.type || "");
+            const flagged = ["is_ad","isAd","isAdvert","is_advert","is_advertisement","isAdvertisement","is_commercial","isCommercial","is_promotion","isPromotion"].some(f => yes(x[f])) ||
+              ["ad_info","adInfo","ad_data","adData","ad_extra","adExtra","commercial_info","commercialInfo","promotion_info","promotionInfo"].some(f => x[f] && typeof x[f] === "object" && Object.keys(x[f]).length > 0);
+            return !flagged &&
+              !/^(ad|adv|advert|advertisement|ad_card|adcard|ad_cell|commercial|promotion|promoted|sponsor|sponsored|native_ad)$/i.test(x.card_type || x.cell_type || x.item_type || x.content_type || x.type || "");
           });
-          if (result.length < a.length && (!nav || result.length >= 2)) {
+          if (result.length < a.length && (!nav || result.length >= 2) && !(feed && result.length === 0 && a.length >= 3)) {
             obj[k] = a = result;
             changed = true;
           }

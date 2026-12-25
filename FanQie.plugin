@@ -1,10 +1,10 @@
-#!name=番茄小说去广告 · 测试版 0.2.1
+#!name=番茄小说去广告 · 测试版 0.3
 #!desc=适配目标 7.4.7。保留共享广告域名拦截，可能影响其他应用和激励视频。脚本仅处理指定 JSON 列表。关闭开关不会移除解密范围。
 #!loon_version=3.5.1(998)
-# 广告域名及标记参考 https://github.com/taiji951906413/fanqie-loon
+# 广告域名及标记参考 taiji951906413/fanqie-loon 与可莉番茄小说去广告插件
 [Argument]
 feed = switch,true,type=boolean,tag=过滤信息流广告,desc=仅移除明确标为广告的卡片
-tabs = switch,true,type=boolean,tag=隐藏短剧入口（实验）,desc=仅处理包含书架等入口的导航列表。如有错位请关闭
+tabs = switch,true,type=boolean,tag=隐藏短剧/福利入口（实验）,desc=仅处理包含书架等入口的导航列表。如有错位请关闭
 [Rule]
 # 穿山甲广告请求及素材
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -12,10 +12,36 @@ DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 # 仅匹配指定广告主机
 DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,timon.zijieapi.com,REJECT
+DOMAIN,ma.zijieapi.com,REJECT
+DOMAIN,minigame3-normal.zijieapi.com,REJECT
+DOMAIN,minigame5-normal.zijieapi.com,REJECT
+DOMAIN,zlink.ugsdk.cn,REJECT
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT
+DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
+DOMAIN,p3-developer.bytemaimg.com,REJECT
+DOMAIN,webcast-open.douyin.com,REJECT
+DOMAIN,p11-webcast-sign.douyinpic.com,REJECT
+DOMAIN,p3-webcast-sign.douyinpic.com,REJECT
+DOMAIN,log3-applog.fqnovel.com,REJECT
+DOMAIN,log5-applog.fqnovel.com,REJECT
+DOMAIN,rtlog3-applog.fqnovel.com,REJECT
+DOMAIN,rtlog5-applog.fqnovel.com,REJECT
+DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
+DOMAIN,mon11-misc.fqnovel.com,REJECT
+DOMAIN,mon3-misc.fqnovel.com,REJECT
+DOMAIN,effect.snssdk.com,REJECT
+DOMAIN,vas.snssdk.com,REJECT
+DOMAIN,abtest3-misc.zijieapi.com,REJECT
+DOMAIN,vcs.zijieapi.com,REJECT
 
 [Script]
-response if ${feed} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com)\/(?:[^?\/]+\/)*(?:feed|recommend|recommendation|bookshelf|bookstore|bookmall|discovery|home(?![_\/.-](?:config|tab|nav))|reader_ad|chapter_end)(?:[_\/?.-]|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/FanQie/feed.js") with tag="FanQie-feed", requires_body=true
-response if ${tabs} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com)\/(?:[^?\/]+\/)*(?:tab|tabs|tabbar|bottom|navigation|nav|config|settings|bootstrap|launch|init)(?:[_\/?.-]|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/FanQie/tabs.js") with tag="FanQie-tabs", requires_body=true
+response if ${feed} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com|imapi-oth\.zijieapi\.com)\/(?:[^?\/]+\/)*(?:feed|recommend|recommendation|bookshelf|bookstore|bookmall|discovery|home(?![_\/.-](?:config|tab|nav))|reader_ad|chapter_end)(?:[_\/?.-]|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/FanQie/feed.js") with tag="FanQie-feed", requires_body=true
+response if ${tabs} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com|imapi-oth\.zijieapi\.com)\/(?:[^?\/]+\/)*(?:tab|tabs|tabbar|bottom|navigation|nav|config|settings|bootstrap|launch|init)(?:[_\/?.-]|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/FanQie/tabs.js") with tag="FanQie-tabs", requires_body=true
 
 [Mitm]
-hostname = api.fqnovel.com, api*-normal-*.fqnovel.com, reading.snssdk.com
+hostname = api.fqnovel.com, api*-normal-*.fqnovel.com, reading.snssdk.com, imapi-oth.zijieapi.com
