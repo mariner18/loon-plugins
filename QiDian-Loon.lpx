@@ -1,8 +1,8 @@
-#!name = 起点读书 · Loon 修复版 1.1
+#!name = 起点读书 · Loon 修复版 1.2
 #!desc = 过滤开屏、书架广告和广告列表，并清理每日导读、冷启动跳转、活动弹窗与悬浮图标。可选项可能影响正常图片、书架或互动，建议逐项测试。
 #!homepage = https://github.com/fmz200/wool_scripts
 #!loon_version = 3.5.1(983)
-# 兼容改写 1.1，原模块作者 奶思；脚本清理接口参考 app2smile/rules 起点插件
+# 兼容改写 1.2，原模块作者 奶思；脚本清理接口参考 app2smile/rules 与可莉起点读书去广告插件
 # https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partQ/QiDianReading.srmodule
 # 上游文件 SHA f2756f03dbbd13797b5477b97db2c269294c9b10
 
@@ -14,6 +14,7 @@ extra = switch,false,type=boolean,tag=拦截其他推广接口,desc=可能影响
 follow = switch,false,type=boolean,tag=拦截关注提示,desc=可能影响关注和订阅
 refresh = switch,false,type=boolean,tag=拦截书架刷新接口,desc=可能影响书架同步
 top = switch,false,type=boolean,tag=拦截书架置顶活动,desc=可能影响签到等活动入口
+checkin = switch,false,type=boolean,tag=拦截签到接口,desc=激进项，可能影响签到功能
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d+\/client\/getsplashscreen\/?(?:\?|$)/i then reject_dict(200)
@@ -29,8 +30,19 @@ request if ${refresh} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\
 request if ${top} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation\/?(?:\?|$)/i then reject_dict(200)
 
 
+request if ${url} ~= /^https?:\/\/ywab\.reader\.qq\.com\/user\/experiments\/v2\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/push\/getdialog\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/message\/getpushedmessagelist\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/maintain\/playstrip\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/dailyrecommend\/recommendBook\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/freshman\/bookshelfbtn\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/booksearch\/hotWords\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/followsubscribe\/showChapterEndModule\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/young\/getconf\/?(?:\?|$)/i then reject_dict(200)
+request if ${checkin} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/checkin\/simpleinfo\/?(?:\?|$)/i then reject_dict(200)
+
 [Script]
-response if ${cleanJS} == true && ${url} ~= /^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/(?:v2\/(?:deeplink\/geturl|dailyrecommend\/getdailyrecommend)|v1\/(?:bookshelf\/getHoverAdv|client\/getconf))(?:\?|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/QiDian/qidian.js") with tag="起点响应清理", requires_body=true
+response if ${cleanJS} == true && ${url} ~= /^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/(?:v2\/(?:deeplink\/geturl|dailyrecommend\/getdailyrecommend)|v1\/(?:bookshelf\/getHoverAdv|client\/getconf)|v3\/user\/getaccountpage)(?:\?|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/QiDian/qidian.js") with tag="起点响应清理", requires_body=true
 
 [Mitm]
-hostname = qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com
+hostname = qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, ywab.reader.qq.com

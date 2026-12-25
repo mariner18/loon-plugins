@@ -1,5 +1,5 @@
 // 起点读书响应清理脚本
-// 接口处理思路参考 app2smile/rules 的起点插件（https://github.com/app2smile/rules）
+// 接口处理思路参考 app2smile/rules 与可莉起点读书去广告插件
 // 配合 QiDian-Loon.lpx 使用：开屏、书架广告等由插件整段拦截，本脚本只改响应内容。
 const url = $request.url;
 let body = $response.body;
@@ -17,9 +17,14 @@ try {
     } else if (url.includes("/v1/bookshelf/getHoverAdv")) {
       // 书架右下角悬浮活动/广告图标
       if (Array.isArray(data.ItemList)) data.ItemList = [];
+    } else if (url.includes("/v3/user/getaccountpage")) {
+      // 精简我的页面：福利按钮列表
+      delete data.BenefitButtonList;
     } else if (url.includes("/v1/client/getconf")) {
-      // 发现页活动弹窗
+      // 发现页活动弹窗、福袋、活动返回推送频率
       if (data.ActivityPopup) data.ActivityPopup = null;
+      delete data.LuckBag;
+      delete data.ActivityPageBackPushNoticeFrequency;
       // 书架悬浮活动图标配置
       if (data.ActivityIcon && data.ActivityIcon.EndTime) {
         data.ActivityIcon.StartTime = 0;
