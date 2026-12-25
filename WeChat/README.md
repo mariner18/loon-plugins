@@ -36,7 +36,6 @@
 | [lawson.js](./lawson.js) | [可莉](https://kelee.one/Resource/JavaScript/WexinMiniPrograms/lawson/lawson.js) |
 | [chayanyuese_remove_ads.js](./chayanyuese_remove_ads.js) | [可莉](https://kelee.one/Resource/JavaScript/WexinMiniPrograms/chayanyuese/chayanyuese_remove_ads.js) |
 | [coco.js](./coco.js) | [可莉](https://kelee.one/Resource/JavaScript/WexinMiniPrograms/coco/coco.js) |
-| [qingju.js](./qingju.js) | [可莉](https://kelee.one/Resource/JavaScript/WexinMiniPrograms/qingju/qingju.js) |
 | [alittle-tea.js](./alittle-tea.js) | [可莉](https://kelee.one/Resource/JavaScript/WexinMiniPrograms/alittle-tea/alittle-tea.js) |
 | [M_Stand.js](./M_Stand.js) | [可莉](https://kelee.one/Resource/JavaScript/WexinMiniPrograms/M_Stand/M_Stand.js) |
 | [T3.js](./T3.js) | [可莉](https://kelee.one/Resource/JavaScript/WexinMiniPrograms/T3/T3.js) |

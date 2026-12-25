@@ -86,9 +86,6 @@ if (url.includes("ems.com.cn")) {
 } else if (url.includes("coco-com.e.verystar.net")) {
   delete obj.data.top_background_url;
   delete obj.data.bottom_banner_list;
-//滴滴青桔
-} else if (url.includes("htwkop.xiaojukeji.com")) {
-  delete obj.data.bannerInfoConfig;
 //M Stand
 } else if (url.includes("wechat-api-dj.mstand.cn")) {
   delete obj.data.homeNewsAdv.jumpValue;
