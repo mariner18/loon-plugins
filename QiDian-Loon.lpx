@@ -1,0 +1,31 @@
+#!name = 起点读书 · Loon 修复版
+#!desc = 过滤开屏、书架广告和广告列表。可选项可能影响正常图片、书架或互动，建议逐项测试。
+#!homepage = https://github.com/fmz200/wool_scripts
+#!loon_version = 3.5.1(983)
+# 兼容改写 1.0，原模块作者 奶思
+# https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partQ/QiDianReading.srmodule
+# 上游文件 SHA f2756f03dbbd13797b5477b97db2c269294c9b10
+
+[Argument]
+images = switch,false,type=boolean,tag=屏蔽公共图片,desc=可能影响正常图片
+legacy = switch,false,type=boolean,tag=屏蔽旧版启动配置,desc=可能影响启动配置加载
+extra = switch,false,type=boolean,tag=拦截其他推广接口,desc=可能影响章末投票和领卡
+follow = switch,false,type=boolean,tag=拦截关注提示,desc=可能影响关注和订阅
+refresh = switch,false,type=boolean,tag=拦截书架刷新接口,desc=可能影响书架同步
+top = switch,false,type=boolean,tag=拦截书架置顶活动,desc=可能影响签到等活动入口
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d+\/client\/getsplashscreen\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/iosad\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getad\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v4\/client\/getsplashscreen\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v[12]\/adv\/getadvlistbatch\/?(?:\?|$)/i then reject_dict(200)
+request if ${images} == true && ${url} ~= /^https?:\/\/qidian\.qpic\.cn\/qidian_common(?:\/[^?]*)?\/?(?:\?|$)/i then reject_img(200)
+request if ${legacy} == true && ${url} ~= /^https?:\/\/mage\.if\.qidian\.com\/Atom\.axd\/Api\/Client\/GetConfIOS\/?(?:\?|$)/i then reject_dict(200)
+request if ${extra} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv(?:\/[^?]+)?\/?(?:\?|$)/i then reject_dict(200)
+request if ${follow} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/followsubscribe\/?(?:\?|$)/i then reject_dict(200)
+request if ${refresh} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/refresh\/?(?:\?|$)/i then reject_dict(200)
+request if ${top} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation\/?(?:\?|$)/i then reject_dict(200)
+
+[Mitm]
+hostname = qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com
