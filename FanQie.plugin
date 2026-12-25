@@ -1,4 +1,4 @@
-#!name=番茄小说去广告 · 测试版 0.2
+#!name=番茄小说去广告 · 测试版 0.2.1
 #!desc=适配目标 7.4.7。保留共享广告域名拦截，可能影响其他应用和激励视频。脚本仅处理指定 JSON 列表。关闭开关不会移除解密范围。
 #!loon_version=3.5.1(998)
 # 广告域名及标记参考 https://github.com/taiji951906413/fanqie-loon
@@ -14,8 +14,8 @@ DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN,ads3-normal.zijieapi.com,REJECT
 
 [Script]
-response if ${feed} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com)\/(?:[^?\/]+\/)*(?:feed|recommend|recommendation|bookshelf|bookstore|bookmall|discovery|home(?![_\/.-](?:config|tab|nav))|reader_ad|chapter_end)(?:[_\/?.-]|$)/i then script("https://raw.githubusercontent.com/mariner18/loon-plugins/main/FanQie/feed.js") with tag="FanQie-feed", requires_body=true
-response if ${tabs} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com)\/(?:[^?\/]+\/)*(?:tab|tabs|tabbar|bottom|navigation|nav|config|settings|bootstrap|launch|init)(?:[_\/?.-]|$)/i then script("https://raw.githubusercontent.com/mariner18/loon-plugins/main/FanQie/tabs.js") with tag="FanQie-tabs", requires_body=true
+response if ${feed} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com)\/(?:[^?\/]+\/)*(?:feed|recommend|recommendation|bookshelf|bookstore|bookmall|discovery|home(?![_\/.-](?:config|tab|nav))|reader_ad|chapter_end)(?:[_\/?.-]|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/FanQie/feed.js") with tag="FanQie-feed", requires_body=true
+response if ${tabs} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com)\/(?:[^?\/]+\/)*(?:tab|tabs|tabbar|bottom|navigation|nav|config|settings|bootstrap|launch|init)(?:[_\/?.-]|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/FanQie/tabs.js") with tag="FanQie-tabs", requires_body=true
 
 [Mitm]
 hostname = api.fqnovel.com, api*-normal-*.fqnovel.com, reading.snssdk.com
