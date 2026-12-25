@@ -28,6 +28,8 @@ request if ${follow} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/
 request if ${refresh} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/refresh\/?(?:\?|$)/i then reject_dict(200)
 request if ${top} == true && ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation\/?(?:\?|$)/i then reject_dict(200)
 
+
+[Script]
 response if ${cleanJS} == true && ${url} ~= /^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/(?:v2\/(?:deeplink\/geturl|dailyrecommend\/getdailyrecommend)|v1\/(?:bookshelf\/getHoverAdv|client\/getconf))(?:\?|$)/i then script("https://cdn.jsdelivr.net/gh/mariner18/loon-plugins@main/QiDian/qidian.js") with tag="起点响应清理", requires_body=true
 
 [Mitm]
