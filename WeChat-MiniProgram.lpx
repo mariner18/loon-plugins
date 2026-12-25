@@ -1,0 +1,54 @@
+#!name = 微信小程序去广告 · 精简版 1.0
+#!desc = 仅处理选定广告域名及接口。与其他小程序去广告合集二选一。规则对所有应用的匹配请求生效。
+#!loon_version = 3.5.1(983)
+# 规则线索来自 zirawell、可莉，按 Loon 原生语法改写。无远程脚本。
+# https://github.com/ifflagged/Romeo/blob/main/Modules/Loon/zirawell/wechatAdBlock.lpx
+# https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx
+# 不替换美团首页聚合响应，不处理公众号、外部链接和钱包接口。
+
+[Rule]
+DOMAIN,ad-api.4pyun.com,REJECT
+DOMAIN,ad-files.4pyun.com,REJECT
+DOMAIN,ad.maoyan.com,REJECT
+DOMAIN,ads-shopping.shouqianba.com,REJECT
+DOMAIN,ads.ishansong.com,REJECT
+DOMAIN,djad.nmgyhxxkj.cn,REJECT
+DOMAIN,dsp.fcbox.com,REJECT
+DOMAIN,ad.duoduo.link,REJECT
+DOMAIN,wxsmsdy.video.qq.com,REJECT
+DOMAIN,e.jparking.cn,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/m\.mallcoo\.cn\/api\/content\/Ads\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/aag\.enmonster\.com\/apa(\/index)?\/advert\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/api\.xibei\.com\.cn\/ad\/api\/Advert\/getAdvertList\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/ad\.xiaotucc\.com\/advert\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/ife\.etcp\.cn\/api\/v[0-9]\/advertisement\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/wx\.youhaosoft\.com\/prom\/Ad\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/activity\.yonghuivip\.com\/api\/+web\/shensuan\/ad\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/extra\.csair\.com\/extraClient\/data\/mytrip\/getTripAdvertisement\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/wxapi\.csair\.com\/mini\/api\/advertisement\/?(?:\?|$)/i then reject(404)
+request if ${url} ~= /^https?:\/\/apis\.alenable\.com\/ycx\/v\d\/api\/adPut\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/custom_v\d\/wxapp\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/crm\.scpgroup\.com\.cn\/yinli-minapp\/api\/v\d\/ads\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/wechat-api-dj\.mstand\.cn\/system\/dms\/dmsAdSetting\/issue\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/gw-passenger-wap\.01zhuanche\.com\/gw-passenger-wap\/zhuanche-passenger-token\/commonSkipToken\/common\/getAdList\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/mcs-mimp-web\.sf-express\.com\/mcs-mimp\/integralPlanet\/getCxAdvertiseList\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/appAdvertising\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/m\.ctrip\.com\/restapi\/soa\d\/\d+\/tripAds\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/wxs-weixin\.sd\.zhumanggroup\.com\/api\/v\d\/ad\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/r2\.gzyct\.com\/qrcode\/advert\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/mapi\.ghsmpwalmart\.com\/api\d\/ec\/navigation\/user\/getAdvertisementPlayModuleInfo\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/web-stable-cdn\.ykccn\.com\/sp-img-2023\/common\/weCom-open(?:\.(?:png|jpe?g|gif|webp))?\/?(?:\?|$)/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/page\/advertising\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/mxsa\.mxbc\.net\/api\/v\d\/adinfo\/adplace\/query\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/proservice\.powerlong\.com\/advertising\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/customer\/position\/adSortList\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/lawsonapi\.yorentown\.com\/app\/v\d\/globalLaunch\/listAdvert\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/detail\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/h5\/mtop\.cainiao\.guoguo\.tdwxgateway\.ads\/?(?:\?|$)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/wx\.17u\.cn\/wxocbdapi\/adService\/?(?:\?|$)/i then reject_dict(200)
+
+[Mitm]
+hostname = aag.enmonster.com, activity.yonghuivip.com, ad.xiaotucc.com, api.xibei.com.cn, apiproxy.zuche.com, apis.alenable.com, cn-acs.m.cainiao.com, crm.scpgroup.com.cn, extra.csair.com, gateway.cotticoffee.com, gw-passenger-wap.01zhuanche.com, gw3.ykccn.com, ife.etcp.cn, lawsonapi.yorentown.com, m.ctrip.com, m.mallcoo.cn, mapi.ghsmpwalmart.com, mcs-mimp-web.sf-express.com, minicap.caocaokeji.cn, mxsa.mxbc.net, proservice.powerlong.com, r2.gzyct.com, res.kfc.com.cn, web-stable-cdn.ykccn.com, wechat-api-dj.mstand.cn, wx.17u.cn, wx.maoyan.com, wx.youhaosoft.com, wxapi.csair.com, wxs-weixin.sd.zhumanggroup.com
