@@ -1,7 +1,10 @@
-#!name=番茄小说去广告 · 基础版 0.1
-#!desc=面向番茄 7.4.7 与 Loon 3.5.4 (1028) 的测试版。拦截共享广告服务，包含激励广告，可能影响其他应用。无需证书。
-# 参考 https://github.com/taiji951906413/fanqie-loon
-# https://github.com/wxs0625/loon-plugins
+#!name=番茄小说去广告 · 测试版 0.2
+#!desc=适配目标 7.4.7。保留共享广告域名拦截，可能影响其他应用和激励视频。脚本仅处理指定 JSON 列表。关闭开关不会移除解密范围。
+#!loon_version=3.5.1(998)
+# 广告域名及标记参考 https://github.com/taiji951906413/fanqie-loon
+[Argument]
+feed = switch,true,type=boolean,tag=过滤信息流广告,desc=仅移除明确标为广告的卡片
+tabs = switch,true,type=boolean,tag=隐藏短剧入口（实验）,desc=仅处理包含书架等入口的导航列表。如有错位请关闭
 [Rule]
 # 穿山甲广告请求及素材
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -9,3 +12,10 @@ DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 # 仅匹配指定广告主机
 DOMAIN,ads3-normal.zijieapi.com,REJECT
+
+[Script]
+response if ${feed} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com)\/(?:[^?\/]+\/)*(?:feed|recommend|recommendation|bookshelf|bookstore|bookmall|discovery|home(?![_\/.-](?:config|tab|nav))|reader_ad|chapter_end)(?:[_\/?.-]|$)/i then script("https://raw.githubusercontent.com/mariner18/loon-plugins/main/FanQie/feed.js") with tag="FanQie-feed", requires_body=true
+response if ${tabs} == true && ${url} ~= /^https:\/\/(?:api(?:\d*-normal-[a-z0-9-]+)?\.fqnovel\.com|reading\.snssdk\.com)\/(?:[^?\/]+\/)*(?:tab|tabs|tabbar|bottom|navigation|nav|config|settings|bootstrap|launch|init)(?:[_\/?.-]|$)/i then script("https://raw.githubusercontent.com/mariner18/loon-plugins/main/FanQie/tabs.js") with tag="FanQie-tabs", requires_body=true
+
+[Mitm]
+hostname = api.fqnovel.com, api*-normal-*.fqnovel.com, reading.snssdk.com
