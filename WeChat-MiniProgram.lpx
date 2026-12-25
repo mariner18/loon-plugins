@@ -1,10 +1,19 @@
-#!name = 微信小程序去广告 · 精简版 1.0
-#!desc = 仅处理选定广告域名及接口。与其他小程序去广告合集二选一。规则对所有应用的匹配请求生效。
+#!name = 微信小程序去广告 · 增强版 2.0
+#!desc = 保留 1.0 基础规则。开关仅控制新增重写，不改变解密域名。与其他小程序去广告合集二选一。规则对所有应用的匹配请求生效。
 #!loon_version = 3.5.1(983)
 # 规则线索来自 zirawell、可莉，按 Loon 原生语法改写。无远程脚本。
 # https://github.com/ifflagged/Romeo/blob/main/Modules/Loon/zirawell/wechatAdBlock.lpx
 # https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx
 # 不替换美团首页聚合响应，不处理公众号、外部链接和钱包接口。
+
+[Argument]
+meituan = switch,true,type=boolean,tag=美团弹窗,desc=新人返现提示也可能被隐藏
+jd = switch,true,type=boolean,tag=京东首页推广,desc=首页横幅和标签气泡
+food = switch,true,type=boolean,tag=餐饮推广,desc=星巴克横幅和弹窗、肯德基动态广告、饿了么首页弹窗
+parcel = switch,true,type=boolean,tag=快递推广,desc=顺丰弹窗和信息流广告、中通广告、申通横幅
+trip = switch,true,type=boolean,tag=出行推广,desc=携程热门活动、同程横幅、享道和货拉拉广告
+extraAds = switch,true,type=boolean,tag=其他广告,desc=通信、停车、餐饮及生活服务的广告接口
+moreBanner = switch,false,type=boolean,tag=额外横幅和弹窗,desc=可能隐藏正常活动或通知，默认关闭
 
 [Rule]
 DOMAIN,ad-api.4pyun.com,REJECT
@@ -50,5 +59,50 @@ request if ${url} ~= /^https?:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/d
 request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/h5\/mtop\.cainiao\.guoguo\.tdwxgateway\.ads\/?(?:\?|$)/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/wx\.17u\.cn\/wxocbdapi\/adService\/?(?:\?|$)/i then reject_dict(200)
 
+# 美团弹窗
+request if ${meituan} == true && ${url} ~= /^https?:\/\/rms\.meituan\.com\/api\/v\d\/rmsmina\/c\/selectpopuptoshow\/?(?:\?|$)/i then reject_dict(200)
+request if ${meituan} == true && ${url} ~= /^https?:\/\/web\.meituan\.com\/newUser\/returnMoney\/popWindow\/?(?:\?|$)/i then reject_dict(200)
+request if ${meituan} == true && ${url} ~= /^https?:\/\/peppermall\.meituan\.com\/user\/popup\/list\/?(?:\?|$)/i then reject_dict(200)
+
+# 京东首页推广
+request if ${jd} == true && ${url} ~= /^https?:\/\/lop-proxy\.jd\.com\/home\/banner\/?(?:\?|$)/i then reject_dict(200)
+request if ${jd} == true && ${url} ~= /^https?:\/\/lop-proxy\.jd\.com\/index\/queryTabBubble\/?(?:\?|$)/i then reject_dict(200)
+
+# 餐饮推广
+request if ${food} == true && ${url} ~= /^https?:\/\/3pp\.starbucks\.com\.cn\/wxmem\/popup\/?(?:\?|$)/i then reject_dict(200)
+request if ${food} == true && ${url} ~= /^https?:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/banner\/?(?:\?|$)/i then reject_dict(200)
+request if ${food} == true && ${url} ~= /^https?:\/\/dynamicad\.kfc\.com\.cn\/api\/?(?:\?|$)/i then reject_dict(200)
+request if ${food} == true && ${url} ~= /^https?:\/\/waimai-guide\.ele\.me\/h5\/mtop\.alsc\.eleme\.homepage\.miniapp\.popup\/?(?:\?|$)/i then reject_dict(200)
+
+# 快递推广
+request if ${parcel} == true && ${url} ~= /^https?:\/\/shopic\.sf-express\.com\/index\/home\/getPopup\/?(?:\?|$)/i then reject_dict(200)
+request if ${parcel} == true && ${url} ~= /^https?:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query\/?(?:\?|$)/i then reject_dict(200)
+request if ${parcel} == true && ${url} ~= /^https?:\/\/hdgateway\.zto\.com\/getAdInfo\/?(?:\?|$)/i then reject_dict(200)
+request if ${parcel} == true && ${url} ~= /^https?:\/\/customer-app\.sto\.cn\/api\/app\/banner\/banner\/?(?:\?|$)/i then reject_dict(200)
+
+# 出行推广
+request if ${trip} == true && ${url} ~= /^https?:\/\/m\.ctrip\.com\/restapi\/soa\d\/\d+\/queryWeChatHotEvent\/?(?:\?|$)/i then reject_dict(200)
+request if ${trip} == true && ${url} ~= /^https?:\/\/wx\.17u\.cn\/xcxhomeapi\/home\/banner\/?(?:\?|$)/i then reject_dict(200)
+request if ${trip} == true && ${url} ~= /^https?:\/\/passengerapi\.saicmobility\.com\/ad\/requestAd\/?(?:\?|$)/i then reject_dict(200)
+request if ${trip} == true && ${url} ~= /^https?:\/\/qapi\.huolala\.cn\/ads\/?(?:\?|$)/i then reject_dict(200)
+
+# 其他广告
+request if ${extraAds} == true && ${url} ~= /^https?:\/\/m\.sh\.189\.cn\/business-appletapi\/packBinds\/getAadvertisement\/?(?:\?|$)/i then reject_dict(200)
+request if ${extraAds} == true && ${url} ~= /^https?:\/\/m\.sh\.189\.cn\/business-appletapi\/applet\/query\/getAdItemList\/?(?:\?|$)/i then reject_dict(200)
+request if ${extraAds} == true && ${url} ~= /^https?:\/\/gw3\.ykccn\.com\/activityServer\/app\/commandAd\/?(?:\?|$)/i then reject_dict(200)
+request if ${extraAds} == true && ${url} ~= /^https?:\/\/api\.yisouti\.com\/popupAd\/?(?:\?|$)/i then reject_dict(200)
+request if ${extraAds} == true && ${url} ~= /^https?:\/\/static\.etcp\.cn\/json\/advertisment\/?(?:\?|$)/i then reject_dict(200)
+request if ${extraAds} == true && ${url} ~= /^https?:\/\/miniapp\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert\/?(?:\?|$)/i then reject_dict(200)
+request if ${extraAds} == true && ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert\/?(?:\?|$)/i then reject_dict(200)
+request if ${extraAds} == true && ${url} ~= /^https?:\/\/new\.wwldz\.com\/wechat\/ad\/?(?:\?|$)/i then reject_dict(200)
+
+# 额外横幅和弹窗
+request if ${moreBanner} == true && ${url} ~= /^https?:\/\/api-fouth-mem\.huazhu\.com\/api\/rights\/bannerList\/?(?:\?|$)/i then reject_dict(200)
+request if ${moreBanner} == true && ${url} ~= /^https?:\/\/wx\.bthhotels\.com\/miniapp\/weixin\/v\d\/home\/index_banner\/?(?:\?|$)/i then reject_dict(200)
+request if ${moreBanner} == true && ${url} ~= /^https?:\/\/www-yxapp\.feiniu\.com\/home\/popupWindow\/?(?:\?|$)/i then reject_dict(200)
+request if ${moreBanner} == true && ${url} ~= /^https?:\/\/member\.lxjchina\.com\.cn\/mini-server\/home\/page\/banner\/?(?:\?|$)/i then reject_dict(200)
+request if ${moreBanner} == true && ${url} ~= /^https?:\/\/api\.mcake\.com\/api\/popup\/?(?:\?|$)/i then reject_dict(200)
+request if ${moreBanner} == true && ${url} ~= /^https?:\/\/consumer-api\.quncrm\.com\/v\d\/ec\/splashWeappPage\/?(?:\?|$)/i then reject_dict(200)
+
 [Mitm]
-hostname = aag.enmonster.com, activity.yonghuivip.com, ad.xiaotucc.com, api.xibei.com.cn, apiproxy.zuche.com, apis.alenable.com, cn-acs.m.cainiao.com, crm.scpgroup.com.cn, extra.csair.com, gateway.cotticoffee.com, gw-passenger-wap.01zhuanche.com, gw3.ykccn.com, ife.etcp.cn, lawsonapi.yorentown.com, m.ctrip.com, m.mallcoo.cn, mapi.ghsmpwalmart.com, mcs-mimp-web.sf-express.com, minicap.caocaokeji.cn, mxsa.mxbc.net, proservice.powerlong.com, r2.gzyct.com, res.kfc.com.cn, web-stable-cdn.ykccn.com, wechat-api-dj.mstand.cn, wx.17u.cn, wx.maoyan.com, wx.youhaosoft.com, wxapi.csair.com, wxs-weixin.sd.zhumanggroup.com
+hostname = 3pp.starbucks.com.cn, aag.enmonster.com, activity.yonghuivip.com, ad.xiaotucc.com, api-fouth-mem.huazhu.com, api.mcake.com, api.xibei.com.cn, api.yisouti.com, apiproxy.zuche.com, apis.alenable.com, cn-acs.m.cainiao.com, consumer-api.quncrm.com, crm.scpgroup.com.cn, customer-app.sto.cn, dynamicad.kfc.com.cn, extra.csair.com, gateway.cotticoffee.com, gw-passenger-wap.01zhuanche.com, gw3.ykccn.com, hdgateway.zto.com, ife.etcp.cn, lawsonapi.yorentown.com, lop-proxy.jd.com, m.ctrip.com, m.mallcoo.cn, m.sh.189.cn, mapi.ghsmpwalmart.com, mcs-mimp-web.sf-express.com, member.lxjchina.com.cn, miniapp.qmai.cn, minicap.caocaokeji.cn, mxsa.mxbc.net, new.wwldz.com, passengerapi.saicmobility.com, peppermall.meituan.com, proservice.powerlong.com, qapi.huolala.cn, r2.gzyct.com, res.kfc.com.cn, rms.meituan.com, shopic.sf-express.com, static.etcp.cn, ucmp.sf-express.com, waimai-guide.ele.me, web-stable-cdn.ykccn.com, web.meituan.com, webapi.qmai.cn, wechat-api-dj.mstand.cn, www-yxapp.feiniu.com, wx.17u.cn, wx.bthhotels.com, wx.maoyan.com, wx.youhaosoft.com, wxapi.csair.com, wxs-weixin.sd.zhumanggroup.com
