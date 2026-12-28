@@ -1,8 +1,8 @@
-#!name = 起点读书 · Loon 修复版 1.3
+#!name = 起点读书 · Loon 修复版 1.4
 #!desc = 过滤开屏、书架广告和广告列表，并清理每日导读、冷启动跳转、活动弹窗与悬浮图标。可选项可能影响正常图片、书架或互动，建议逐项测试。
 #!homepage = https://github.com/fmz200/wool_scripts
 #!loon_version = 3.5.1(983)
-# 兼容改写 1.3，原模块作者 奶思；脚本清理接口参考 app2smile/rules 与可莉起点读书去广告插件
+# 兼容改写 1.4，原模块作者 奶思；脚本清理接口参考 app2smile/rules 与可莉起点读书去广告插件
 # https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partQ/QiDianReading.srmodule
 # 上游文件 SHA f2756f03dbbd13797b5477b97db2c269294c9b10
 
@@ -17,6 +17,9 @@ top = switch,false,type=boolean,tag=拦截书架置顶活动,desc=可能影响�
 checkin = switch,false,type=boolean,tag=拦截签到接口,desc=激进项，可能影响签到功能
 reddot = switch,false,type=boolean,tag=拦截红点提示,desc=可能影响正常红点提醒
 tracker = switch,false,type=boolean,tag=拦截埋点上报,desc=拦截阅文埋点域名，可能影响活动统计
+
+[Rule]
+DOMAIN,uedas.qidian.com,REJECT
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d+\/client\/getsplashscreen\/?(?:\?|$)/i then reject_dict(200)
