@@ -1,11 +1,15 @@
-#!name=秋风隐私与不受欢迎拦截 1.0
-#!desc=秋风广告规则 AWAvenue-Ads-Rule 的隐私类（统计/埋点/崩溃上报）与不受欢迎类（推送/PCDN/云控/强制更新）域名，共 329 条。可能影响推送、直播拉流与配置下发，异常时先禁用本插件排查。
+#!name=秋风隐私与不受欢迎拦截 1.1
+#!desc=秋风广告规则 AWAvenue-Ads-Rule 的隐私类（统计/埋点/崩溃上报）与不受欢迎类（推送/PCDN/云控/强制更新）域名，共 342 条（字节日志域名 toblog.volceapplog.com 为可选开关、默认关，默认生效 341 条）。可能影响推送、直播拉流与配置下发，异常时先禁用本插件排查。
 #!homepage=https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 #!loon_version=3.5.1(983)
-# 来源：TG-Twilight/AWAvenue-Ads-Rule（2026-12-26 版）四版本差集，隐私 232 条 + 不受欢迎 97 条；纯域名拦截，无脚本无 MITM
+# 来源：TG-Twilight/AWAvenue-Ads-Rule（2026-12-30 22:03 版）四版本差集，隐私 235 条 + 不受欢迎 107 条；纯域名拦截，无脚本。toblog.volceapplog.com 一条由下方开关控制（默认关），其余 341 条为 [Rule] 域名规则。
+# 1.1 更新（2026-12-31）：隐私新增 analytics.map.qq.com、ex.m.jd.com（toblog.volceapplog.com 做开关默认关）；不受欢迎新增 11 个极光 jpush.cn 子域名与 seeds-sina.xycdn.com，删除极光根域名 jiguang.cn、jpush.cn（上游细分拦截，降低误伤推送风险）。
+
+[Argument]
+volcLog = switch,false,type=boolean,tag=拦截字节日志域名,desc=拦截 toblog.volceapplog.com（字节/火山引擎日志上报），默认关；开启后若番茄/抖音系异常请关掉
 
 [Rule]
-# 隐私类：统计、埋点、崩溃上报、设备指纹
+# 隐私类：统计、埋点、崩溃上报、设备指纹（234 条；另 toblog.volceapplog.com 在 [Rewrite] 由开关控制）
 DOMAIN,8rn1y79f02-1.algolianet.com,REJECT,extended-matching,pre-matching
 DOMAIN,aaid.umeng.com,REJECT,extended-matching,pre-matching
 DOMAIN,adash-emas.cn-hangzhou.aliyuncs.com,REJECT,extended-matching,pre-matching
@@ -19,6 +23,7 @@ DOMAIN,alogus.umeng.com,REJECT,extended-matching,pre-matching
 DOMAIN,analysis.chatglm.cn,REJECT,extended-matching,pre-matching
 DOMAIN,analysis.yozocloud.cn,REJECT,extended-matching,pre-matching
 DOMAIN,analytics-api.samsunghealthcn.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.map.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,analytics.pinterest.com,REJECT,extended-matching,pre-matching
 DOMAIN,analytics.pointdrive.linkedin.com,REJECT,extended-matching,pre-matching
 DOMAIN,analytics.query.yahoo.com,REJECT,extended-matching,pre-matching
@@ -77,6 +82,7 @@ DOMAIN,events-drcn.op.dbankcloud.cn,REJECT,extended-matching,pre-matching
 DOMAIN,events.reddit.com,REJECT,extended-matching,pre-matching
 DOMAIN,events.redditmedia.com,REJECT,extended-matching,pre-matching
 DOMAIN,eventv1.leidong.rayenergytech.com,REJECT,extended-matching,pre-matching
+DOMAIN,ex.m.jd.com,REJECT,extended-matching,pre-matching
 DOMAIN,firebaselogging-pa.googleapis.com,REJECT,extended-matching,pre-matching
 DOMAIN,flurry.com,REJECT,extended-matching,pre-matching
 DOMAIN,fp-it.fengkongcloud.com,REJECT,extended-matching,pre-matching
@@ -251,10 +257,14 @@ DOMAIN,apd-pcdnwxstat.teg.tencent-cloud.net,REJECT,extended-matching,pre-matchin
 DOMAIN,appcfg.v.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,aspect-upush.umeng.com,REJECT,extended-matching,pre-matching
 DOMAIN,bdcdncnc.inter.71edge.com,REJECT,extended-matching,pre-matching
+DOMAIN,bjuser.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,browsercfg-drcn.cloud.dbankcloud.cn,REJECT,extended-matching,pre-matching
 DOMAIN,cdn-plugin-sync-upgrade-juui.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,ce3e75d5-ipv6.jpush.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ce3e75d5.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,cfg.imtt.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,chat1.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,config.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,dm.toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,domain.aishengji.com,REJECT,extended-matching,pre-matching
 DOMAIN,download.changhong.upgrade2.huan.tv,REJECT,extended-matching,pre-matching
@@ -273,9 +283,8 @@ DOMAIN,httpdns.bcelive.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.ocloud.oppomobile.com,REJECT,extended-matching,pre-matching
 DOMAIN,hw-p2p-pull.video-voip.com,REJECT,extended-matching,pre-matching
 DOMAIN,hw-p2p.pull.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,im64.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,imdns.hpplay.cn,REJECT,extended-matching,pre-matching
-DOMAIN,jiguang.cn,REJECT,extended-matching,pre-matching
-DOMAIN,jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,jpush.html5.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,jpush.io,REJECT,extended-matching,pre-matching
 DOMAIN,ks-p2p-v2.pull.yximgs.com,REJECT,extended-matching,pre-matching
@@ -298,14 +307,19 @@ DOMAIN,pkoplink.com,REJECT,extended-matching,pre-matching
 DOMAIN,policy.video.ptqy.gitv.tv,REJECT,extended-matching,pre-matching
 DOMAIN,qn-cdnfile1pcdn.msstatic.com,REJECT,extended-matching,pre-matching
 DOMAIN,rms-drcn.platform.dbankcloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,s.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,saas.hpplay.cn,REJECT,extended-matching,pre-matching
 DOMAIN,saxysec.com,REJECT,extended-matching,pre-matching
 DOMAIN,sdk-ab-config.qquanquan.com,REJECT,extended-matching,pre-matching
 DOMAIN,sdkconf.avlyun.com,REJECT,extended-matching,pre-matching
 DOMAIN,sdkoptedge.chinanetcenter.com,REJECT,extended-matching,pre-matching
+DOMAIN,seeds-sina.xycdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,service.changhong.upgrade2.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,sis-ipv6.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,slb-p2p.vcloud.ks-live.com,REJECT,extended-matching,pre-matching
 DOMAIN,staging-notify.sec.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,stats-ipv6.jpush.cn,REJECT,extended-matching,pre-matching
+DOMAIN,stats.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,stun.hitv.com,REJECT,extended-matching,pre-matching
 DOMAIN,szbdyd.com,REJECT,extended-matching,pre-matching
 DOMAIN,tmfmazu-wangka.m.qq.com,REJECT,extended-matching,pre-matching
@@ -324,6 +338,7 @@ DOMAIN,tnc3-bjlgy.bytedance.com,REJECT,extended-matching,pre-matching
 DOMAIN,tnc3-bjlgy.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN,tnc3-bjlgy.toutiaoapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,tpa-hcdn.iqiyi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tsis.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,tx-kmpaudio.pull.yximgs.com,REJECT,extended-matching,pre-matching
 DOMAIN,tx-p2p-pull.live-voip.com,REJECT,extended-matching,pre-matching
 DOMAIN,tx-p2p-v2.pull.yximgs.com,REJECT,extended-matching,pre-matching
@@ -332,8 +347,16 @@ DOMAIN,update.avlyun.sec.miui.com,REJECT,extended-matching,pre-matching
 DOMAIN,update.lejiao.tv,REJECT,extended-matching,pre-matching
 DOMAIN,upgrade-update.hismarttv.com,REJECT,extended-matching,pre-matching
 DOMAIN,uranus.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,user.jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN,w1.askwai.com,REJECT,extended-matching,pre-matching
 DOMAIN,w1.gskwai.com,REJECT,extended-matching,pre-matching
 DOMAIN,w1.kskwai.com,REJECT,extended-matching,pre-matching
 DOMAIN,ws.sj.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,xycdn.com,REJECT,extended-matching,pre-matching
+
+[Rewrite]
+# 可选开关（默认关）：字节/火山引擎日志上报域名
+request if ${volcLog} == true && ${url} ~= /^https?:\/\/toblog\.volceapplog\.com\//i then reject_dict(200)
+
+[Mitm]
+hostname = toblog.volceapplog.com
