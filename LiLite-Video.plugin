@@ -1,0 +1,10 @@
+#!name=B站视频用轻哩打开
+#!desc=将经过 Loon 的 BV、av 视频网页跳转到轻哩，保留分 P。需启用 HTTPS 解密。系统直接唤起官方 App 时无法拦截。
+#!version=1.0.0
+
+[Rewrite]
+^https?://(?:(?:www|m)\.)?bilibili\.com/video/(BV[A-Za-z0-9]{10}|av[0-9]+)/?\?(?:[^&#]*&)*p=([1-9][0-9]*)(?:[&#].*)?$ 302 piliplus://video/$1?p=$2
+^https?://(?:(?:www|m)\.)?bilibili\.com/video/(BV[A-Za-z0-9]{10}|av[0-9]+)/?(?:[?#].*)?$ 302 piliplus://video/$1
+
+[Mitm]
+hostname = www.bilibili.com, m.bilibili.com, bilibili.com
